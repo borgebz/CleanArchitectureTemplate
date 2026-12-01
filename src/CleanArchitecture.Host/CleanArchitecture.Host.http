@@ -1,0 +1,6 @@
+@CleanArchitecture.Host_HostAddress = http://localhost:5266
+
+GET {{CleanArchitecture.Host_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
