@@ -1,15 +1,29 @@
+using CleanArchitecture.Infrastructure;
+using CleanArchitecture.Web;
+
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    builder.Services
+        .AddProblemDetails()
+        .AddPresentation()
+        .AddInfrastructure();
 }
 
-app.UseHttpsRedirection();
-app.Run();
+var app = builder.Build();
+{
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+    }
+    
+    // BadHttpRequestException (invalid JSON, unknown enum value) keeps its 400. Other exceptions are 500.
+    app.UseExceptionHandler(new ExceptionHandlerOptions
+    {
+        StatusCodeSelector = exception => exception is BadHttpRequestException badRequest
+            ? badRequest.StatusCode
+            : StatusCodes.Status500InternalServerError,
+    });
+
+    app.Run();
+}
+
