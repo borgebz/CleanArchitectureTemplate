@@ -1,7 +1,6 @@
 <Solution>
     <Folder Name="/src/">
         <Project Path="CleanArchitecture.Web/CleanArchitecture.Web.csproj" />
-        <Project Path="CleanArchitecture.Console/CleanArchitecture.Console.csproj" />
         <Project Path="CleanArchitecture.Domain/CleanArchitecture.Domain.csproj" />
         <Project Path="CleanArchitecture.Infrastructure/CleanArchitecture.Infrastructure.csproj" />
         <Project Path="CleanArchitecture.Contracts/CleanArchitecture.Contracts.csproj" />

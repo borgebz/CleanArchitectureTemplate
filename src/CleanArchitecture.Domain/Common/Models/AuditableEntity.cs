@@ -2,7 +2,7 @@ using CleanArchitecture.Domain.Common.Interfaces;
 
 namespace CleanArchitecture.Domain.Common.Models;
 
-public abstract class AuditableEntity<TId> : EntityBase<TId>
+public abstract class AuditableEntity<TId> : EntityBase<TId>, IAuditableEntity
     where TId : notnull, IStronglyTypedId<TId>
 {
     public DateTime Created { get; set; }
