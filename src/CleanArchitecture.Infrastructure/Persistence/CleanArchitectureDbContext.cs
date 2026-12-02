@@ -1,5 +1,6 @@
 using CleanArchitecture.Application.Common.Interfaces.Persistence;
 using CleanArchitecture.Domain.Common.Interfaces;
+using CleanArchitecture.Domain.Common.Models;
 using CleanArchitecture.Infrastructure.Persistence.Converters;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,9 +21,11 @@ public class CleanArchitectureDbContext(
     {
         base.ConfigureConventions(configurationBuilder);
 
+        // DateTime conversions for SQLite DB
         configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
         configurationBuilder.Properties<DateTime?>().HaveConversion<UtcDateTimeConverter>();
 
+        // Store each strongly typed ID as its Guid value, and each enum as its name
         foreach (var t in typeof(IDomainAssemblyMarker).Assembly.GetTypes())
         {
             if (IsStronglyTypedId(t))
@@ -35,6 +38,9 @@ public class CleanArchitectureDbContext(
                 configurationBuilder.Properties(t).HaveConversion<string>();
             }
         }
+
+        // Ignore property DomainEvents
+        configurationBuilder.IgnoreAny<IReadOnlyCollection<IDomainEvent>>();
     }
 
     private static bool IsStronglyTypedId(Type type)

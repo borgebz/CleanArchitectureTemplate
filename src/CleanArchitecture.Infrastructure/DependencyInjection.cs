@@ -22,7 +22,7 @@ public static class DependencyInjection
     {
         services.AddDbContext<CleanArchitectureDbContext>((servicesProvider, options) =>
         {
-            options.UseSqlite(configuration.GetConnectionString("Database:ConnectionString"));
+            options.UseSqlite(configuration.GetConnectionString("Database"));
             options.AddInterceptors(servicesProvider.GetRequiredService<AuditableEntityInterceptor>());
         });
         

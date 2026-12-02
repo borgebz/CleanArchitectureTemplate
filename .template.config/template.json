@@ -6,6 +6,15 @@
   "name": "Clean Architecture Solution",
   "shortName": "clean-architecture-solution",
   "sourceName": "CleanArchitecture",
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": ["README.md", "docs/**", ".git/**"]
+        }
+      ]
+    }
+  ],
   "tags": {
     "language": "C#",
     "type": "solution"
