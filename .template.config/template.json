@@ -10,7 +10,7 @@
     {
       "modifiers": [
         {
-          "exclude": ["README.md", "docs/**", ".git/**"]
+          "exclude": ["README.md", "LICENSE", "docs/**", ".git/**"]
         }
       ]
     }

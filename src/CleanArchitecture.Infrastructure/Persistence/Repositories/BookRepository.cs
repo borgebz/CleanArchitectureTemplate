@@ -13,4 +13,14 @@ public sealed class BookRepository(CleanArchitectureDbContext dbContext) : IBook
     {
         return dbContext.Set<Book>().FirstOrDefaultAsync(book => book.Id == id, cancellationToken);
     }
+
+    public Task<bool> ExistsWithNameAsync(string name, CancellationToken cancellationToken)
+    {
+        return dbContext.Set<Book>().AnyAsync(book => book.Name == name, cancellationToken);
+    }
+
+    public void Add(Book book)
+    {
+        dbContext.Set<Book>().Add(book);
+    }
 }

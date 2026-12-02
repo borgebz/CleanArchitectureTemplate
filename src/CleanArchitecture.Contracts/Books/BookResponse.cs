@@ -3,4 +3,6 @@ namespace CleanArchitecture.Contracts.Books;
 public record BookResponse(
     Guid Id,
     string Name,
-    string Description);
+    string Description,
+    DateTime Created,
+    DateTime LastModified);
