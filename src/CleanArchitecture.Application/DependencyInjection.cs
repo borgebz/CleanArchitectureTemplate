@@ -5,7 +5,7 @@ namespace CleanArchitecture.Application;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddPresentation(this IServiceCollection services)
+    public static IServiceCollection AddApplication(this IServiceCollection services)
     {
 
         return services;

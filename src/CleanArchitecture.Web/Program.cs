@@ -1,3 +1,4 @@
+using CleanArchitecture.Application;
 using CleanArchitecture.Infrastructure;
 using CleanArchitecture.Web;
 
@@ -6,7 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
     builder.Services
         .AddProblemDetails()
         .AddPresentation()
-        .AddInfrastructure();
+        .AddInfrastructure(builder.Configuration)
+        .AddApplication();
 }
 
 var app = builder.Build();
