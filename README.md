@@ -1,8 +1,11 @@
 # Clean Architecture Solution template
 
-A `dotnet new` template for a .NET Web API that uses Clean Architecture and DDD.
+<p align="center">
+  <img src="docs/images/clean-architecture.png" alt="The Clean Architecture: Entities, Use Cases, Interface Adapters, Frameworks and Drivers" width="640">
+</p>
+<p align="center"><sub><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">The Clean Architecture</a>, by Robert C. Martin.</sub></p>
 
-The architecture follows [The Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html), by Robert C. Martin.
+A `dotnet new` template for a .NET Web API that uses Clean Architecture and DDD.
 
 ## Requirements
 
@@ -95,7 +98,7 @@ flowchart LR
 ```
 
 A solid arrow is a project reference. A dotted arrow is a call at runtime.
-The colors are the same as the rings of the diagram in the article.
+The colors are the same as the rings of the diagram at the top.
 
 The dependencies point inward. The Domain does not know EF Core or HTTP.
 
