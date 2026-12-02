@@ -1,0 +1,33 @@
+using CleanArchitecture.Application.Books.Queries.GetBook;
+using CleanArchitecture.Contracts.Books;
+using CleanArchitecture.Domain.BookAggregate;
+using CleanArchitecture.Domain.BookAggregate.ValueObjects;
+using CleanArchitecture.Domain.Common.Results;
+
+using Mediator;
+
+using Microsoft.AspNetCore.Mvc;
+
+namespace CleanArchitecture.Web.Controllers;
+
+[Route("books")]
+public sealed class BooksController(ISender sender) : ApiController
+{
+    [HttpGet("{id:guid}", Name = "GetBook")]
+    public async Task<ActionResult<BookResponse>> GetBook(Guid id, CancellationToken cancellationToken)
+    {
+        var query = new GetBookQuery(BookId.Create(id));
+
+        Result<Book> result = await sender.Send(query, cancellationToken);
+
+        // Match gets two functions. It runs only one of them, so Value is never read on a failure.
+        return result.Match<ActionResult<BookResponse>>(
+            book => Ok(ToResponse(book)),
+            error => Problem(error));
+    }
+
+    private static BookResponse ToResponse(Book book)
+    {
+        return new BookResponse(book.Id.Value, book.Name, book.Description);
+    }
+}

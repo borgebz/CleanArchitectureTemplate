@@ -1,6 +1,8 @@
 using CleanArchitecture.Application.Common.Interfaces.Persistence;
+using CleanArchitecture.Application.Common.Interfaces.Persistence.Repositories;
 using CleanArchitecture.Infrastructure.Persistence;
 using CleanArchitecture.Infrastructure.Persistence.Interceptors;
+using CleanArchitecture.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,6 +30,8 @@ public static class DependencyInjection
         
         services.AddScoped<AuditableEntityInterceptor>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CleanArchitectureDbContext>());
+
+        services.AddScoped<IBookRepository, BookRepository>();
 
         return services;
     }

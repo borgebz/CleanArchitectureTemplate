@@ -13,11 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var app = builder.Build();
 {
-    if (app.Environment.IsDevelopment())
-    {
-        app.MapOpenApi();
-    }
-    
+    // First in the pipeline, so it handles exceptions from all middleware after it.
     // BadHttpRequestException (invalid JSON, unknown enum value) keeps its 400. Other exceptions are 500.
     app.UseExceptionHandler(new ExceptionHandlerOptions
     {
@@ -25,6 +21,13 @@ var app = builder.Build();
             ? badRequest.StatusCode
             : StatusCodes.Status500InternalServerError,
     });
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+    }
+
+    app.MapControllers();
 
     app.Run();
 }
