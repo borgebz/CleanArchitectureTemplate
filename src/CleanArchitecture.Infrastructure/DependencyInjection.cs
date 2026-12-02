@@ -25,10 +25,15 @@ public static class DependencyInjection
         services.AddDbContext<CleanArchitectureDbContext>((servicesProvider, options) =>
         {
             options.UseSqlite(configuration.GetConnectionString("Database"));
-            options.AddInterceptors(servicesProvider.GetRequiredService<AuditableEntityInterceptor>());
+            options.AddInterceptors(
+                servicesProvider.GetRequiredService<AuditableEntityInterceptor>(),
+                servicesProvider.GetRequiredService<DispatchDomainEventsInterceptor>());
         });
-        
+
         services.AddScoped<AuditableEntityInterceptor>();
+
+        // Scoped, because IPublisher is scoped (Mediator ServiceLifetime.Scoped in Web).
+        services.AddScoped<DispatchDomainEventsInterceptor>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CleanArchitectureDbContext>());
 
         services.AddScoped<IBookRepository, BookRepository>();
